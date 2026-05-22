@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrea Hernández Saucedo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .header {
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #102a43, #b08d57);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: 0 12px 30px rgba(16, 42, 67, 0.22);
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      color: #102a43;
+    }
+
+    .brand p {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .nav-btn {
+      background: #102a43;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: auto;
+      padding: 85px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(176,141,87,0.18), transparent 65%);
+      right: -100px;
+      top: 20px;
+      z-index: -1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,42,67,0.10), transparent 65%);
+      left: -90px;
+      bottom: 0;
+      z-index: -1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f4efe7;
+      color: #8a6332;
+      padding: 9px 17px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+      color: #102a43;
+      margin-bottom: 22px;
+      letter-spacing: -1.6px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: #4b5563;
+      max-width: 640px;
+    }
+
+    .hero-buttons {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn.primary {
+      background: #102a43;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(16, 42, 67, 0.25);
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: #102a43;
+      border: 2px solid #d7c2a1;
+    }
+
+    .btn.light {
+      background: #ffffff;
+      color: #102a43;
+    }
+
+    .btn.outline-light {
+      color: #ffffff;
+      border: 2px solid rgba(255,255,255,0.65);
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 32px;
+      padding: 36px;
+      box-shadow: 0 28px 70px rgba(16, 42, 67, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: #f4efe7;
+      border-radius: 50%;
+      right: -60px;
+      top: -60px;
+    }
+
+    .card-decoration {
+      width: 92px;
+      height: 6px;
+      background: linear-gradient(90deg, #102a43, #b08d57);
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+
+    .hero-card h3 {
+      position: relative;
+      color: #102a43;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      position: relative;
+      font-size: 16px;
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+
+    .hero-card ul {
+      position: relative;
+      list-style: none;
+    }
+
+    .hero-card li {
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      border-left: 4px solid #b08d57;
+      border-radius: 14px;
+      font-weight: 800;
+    }
+
+    .services {
+      background: #f8fafc;
+      padding: 85px 24px;
+    }
+
+    .section-title {
+      max-width: 1180px;
+      margin: auto;
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-title span {
+      color: #b08d57;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      color: #102a43;
+      font-size: 42px;
+      margin-top: 8px;
+    }
+
+    .services-grid {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      padding: 34px;
+      border-radius: 28px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 18px 45px rgba(16, 42, 67, 0.08);
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .number {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: #102a43;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      color: #102a43;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #4b5563;
+    }
+
+    .contact-section {
+      max-width: 1180px;
+      margin: auto;
+      padding: 85px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .contact-card {
+      padding: 36px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 18px 45px rgba(16, 42, 67, 0.08);
+    }
+
+    .contact-card.dark {
+      background: linear-gradient(135deg, #102a43, #183b56);
+      color: #ffffff;
+    }
+
+    .contact-card span {
+      color: #b08d57;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-card.dark span {
+      color: #d7c2a1;
+    }
+
+    .contact-card h2 {
+      margin-top: 14px;
+      color: #102a43;
+      font-size: 30px;
+    }
+
+    .contact-card.dark h2 {
+      color: #ffffff;
+    }
+
+    .final-section {
+      max-width: 1080px;
+      margin: 20px auto 85px;
+      padding: 58px 24px;
+      border-radius: 36px;
+      text-align: center;
+      background: linear-gradient(135deg, #102a43, #183b56);
+      color: #ffffff;
+    }
+
+    .final-section h2 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .final-section p {
+      color: #e5e7eb;
+      margin-bottom: 28px;
+    }
+
+    .final-section .btn.primary {
+      background: #ffffff;
+      color: #102a43;
+    }
+
+    .footer {
+      background: #f8fafc;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      padding: 34px 24px;
+      color: #4b5563;
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero,
+      .contact-section {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      .section-title h2,
+      .final-section h2 {
+        font-size: 32px;
+      }
+
+      .brand h1 {
+        font-size: 18px;
+      }
+
+      .brand p {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-icon">AHS</div>
+        <div>
+          <h1>Andrea Hernández Saucedo</h1>
+          <p>Áreas civiles, familiares y laborales</p>
+        </div>
+      </div>
+
+      <a href="tel:7774617226" class="nav-btn">Llamar ahora</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">Atención legal profesional</span>
+        <h2>Servicios legales en áreas civiles, familiares y laborales</h2>
+        <p>
+          Atención profesional para asuntos legales en las áreas civil,
+          familiar y laboral.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="tel:7774617226" class="btn primary">Llamar ahora</a>
+          <a href="https://wa.me/527774617226" target="_blank" class="btn secondary">
+            Enviar WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-decoration"></div>
+        <h3>Andrea Hernández Saucedo</h3>
+        <p>Áreas de atención</p>
+
+        <ul>
+          <li>Área civil</li>
+          <li>Área familiar</li>
+          <li>Área laboral</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="section-title">
+        <span>Servicios</span>
+        <h2>Áreas legales</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="number">01</div>
+          <h3>Área civil</h3>
+          <p>Atención profesional para asuntos legales dentro del área civil.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="number">02</div>
+          <h3>Área familiar</h3>
+          <p>Asesoría legal enfocada en temas familiares.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="number">03</div>
+          <h3>Área laboral</h3>
+          <p>Apoyo jurídico en asuntos relacionados con el ámbito laboral.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="contact-card">
+        <span>Ubicación</span>
+        <h2>C. Morro #3, Col. Centro, Cuernavaca</h2>
+      </div>
+
+      <div class="contact-card dark">
+        <span>Contacto</span>
+        <h2>777 461 7226</h2>
+
+        <div class="hero-buttons">
+          <a href="tel:7774617226" class="btn light">Llamar</a>
+          <a href="https://wa.me/527774617226" target="_blank" class="btn outline-light">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-section">
+      <h2>Comunícate para recibir atención legal</h2>
+      <p>Servicios en áreas civiles, familiares y laborales.</p>
+      <a href="tel:7774617226" class="btn primary">Contactar ahora</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Andrea Hernández Saucedo</p>
+    <p>C. Morro #3, Col. Centro, Cuernavaca</p>
+    <p>777 461 7226</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const items = document.querySelectorAll(".hero-card, .service-card, .contact-card");
+
+      items.forEach(function (item, index) {
+        item.style.opacity = "0";
+        item.style.transform = "translateY(18px)";
+
+        setTimeout(function () {
+          item.style.transition = "0.6s ease";
+          item.style.opacity = "1";
+          item.style.transform = "translateY(0)";
+        }, index * 120);
+      });
+    });
+  </script>
+</body>
+</html>
